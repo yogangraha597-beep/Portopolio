@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Temani Photobooth | Abadikan Momen Bersamamu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fff9f5 0%, #fef3e8 100%);
+            color: #2e2a28;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5e6dc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d9ab8b;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== RESPONSIVE NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+            position: relative;
+        }
+        
+        /* Mobile menu toggle button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #c27751;
+            cursor: pointer;
+            padding: 8px;
+            transition: 0.2s;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e7a884, #aa6f4b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.3rem;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+                padding: 20px 0;
+                background: rgba(255, 247, 240, 0.95);
+                backdrop-filter: blur(10px);
+                border-radius: 24px;
+                margin-top: 10px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links a {
+                margin: 0;
+                padding: 8px 16px;
+                width: 100%;
+                text-align: center;
+            }
+            .navbar .btn-primary {
+                display: none;
+            }
+            .navbar .btn-primary.mobile-visible {
+                display: inline-block;
+                margin-top: 10px;
+            }
+        }
+        
+        .logo span {
+            font-weight: 300;
+            color: #b87a58;
+            background: none;
+            -webkit-background-clip: unset;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            margin-left: 32px;
+            color: #5e4b3c;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: #c27751;
+        }
+
+        /* button */
+        .btn-primary {
+            background: #d9ab8b;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(193, 119, 78, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background: #c2825b;
+            transform: scale(1.02);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #d9ab8b;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #b26b42;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .btn-outline:hover {
+            background: #d9ab8b20;
+        }
+
+        /* hero - responsive */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 0 30px;
+            gap: 30px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-text .badge {
+            background: #f2e0d4;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #a76b48;
+            margin-bottom: 16px;
+        }
+        
+        .hero-text h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: #2e2a28;
+        }
+        
+        .hero-text p {
+            font-size: 1rem;
+            color: #6b584b;
+            margin-bottom: 24px;
+            max-width: 500px;
+        }
+        
+        .hero-img {
+            flex: 1;
+            background: radial-gradient(circle at 30% 20%, #ffe6da, #ffd9c6);
+            border-radius: 48px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+        
+        .hero-img i {
+            font-size: 100px;
+            color: #cd8c64;
+            filter: drop-shadow(4px 8px 12px rgba(0,0,0,0.1));
+        }
+        
+        @media (min-width: 768px) {
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            .hero-img i {
+                font-size: 140px;
+            }
+            .hero {
+                padding: 60px 0 40px;
+            }
+        }
+
+        /* keunggulan */
+        .section-title {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 40px 0 25px;
+            position: relative;
+            padding: 0 16px;
+        }
+        
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+                margin: 60px 0 30px;
+            }
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #d9ab8b;
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+        
+        .grid-keunggulan {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 20px 0 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .grid-keunggulan {
+                gap: 28px;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+        
+        .card-unggul {
+            background: rgba(255, 247, 240, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 24px;
+            padding: 20px 16px;
+            text-align: center;
+            transition: 0.3s ease;
+            border: 1px solid #ffefe3;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+        }
+        
+        @media (min-width: 768px) {
+            .card-unggul {
+                padding: 28px 20px;
+                border-radius: 32px;
+            }
+        }
+        
+        .card-unggul i {
+            font-size: 1.8rem;
+            color: #ca8b66;
+            margin-bottom: 12px;
+        }
+        
+        @media (min-width: 768px) {
+            .card-unggul i {
+                font-size: 2.2rem;
+                margin-bottom: 16px;
+            }
+        }
+        
+        .card-unggul h3 {
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+        
+        .card-unggul p {
+            font-size: 0.8rem;
+        }
+        
+        .card-unggul:hover {
+            transform: translateY(-6px);
+            background: white;
+            border-color: #f0d7ca;
+        }
+
+        /* GALERI VIDEO & FOTO - RESPONSIF */
+        .gallery-section {
+            margin: 40px 0 30px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 25px;
+            padding: 0 8px;
+        }
+        
+        @media (min-width: 640px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 28px;
+            }
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px -8px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            background: #f9ede4;
+        }
+        
+        @media (min-width: 768px) {
+            .gallery-item {
+                border-radius: 24px;
+            }
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.25);
+        }
+        
+        /* hapus hover effect di mobile */
+        @media (max-width: 768px) {
+            .gallery-item:hover {
+                transform: none;
+            }
+            .gallery-item:active {
+                transform: scale(0.98);
+            }
+        }
+        
+        .gallery-media {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1080 / 720;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-video {
+            background: #1a1a2e;
+        }
+        
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            pointer-events: none;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+        }
+        
+        @media (min-width: 768px) {
+            .play-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 16px 12px 10px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .gallery-overlay {
+                padding: 20px 16px 12px;
+            }
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-overlay p {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        @media (min-width: 768px) {
+            .gallery-overlay p {
+                font-size: 0.85rem;
+            }
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            color: white;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        @media (min-width: 768px) {
+            .gallery-badge {
+                top: 12px;
+                right: 12px;
+                padding: 6px 12px;
+                font-size: 0.7rem;
+            }
+        }
+        
+        /* animasi fade-in */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gallery-item {
+            animation: fadeSlideUp 0.6s ease forwards;
+            opacity: 0;
+        }
+        
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+
+        /* MODAL - responsif */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            max-width: 95%;
+            max-height: 90%;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        @media (min-width: 768px) {
+            .modal-content {
+                max-width: 90%;
+                border-radius: 20px;
+            }
+        }
+        
+        .modal-content video,
+        .modal-content img {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+        
+        @media (min-width: 768px) {
+            .modal-content video,
+            .modal-content img {
+                max-height: 90vh;
+                border-radius: 16px;
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: rgba(0,0,0,0.5);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            z-index: 1001;
+        }
+        
+        @media (min-width: 768px) {
+            .close-modal {
+                top: 24px;
+                right: 32px;
+                font-size: 2rem;
+                width: 48px;
+                height: 48px;
+            }
+        }
+        
+        .close-modal:hover {
+            background: #ff6b4a;
+            transform: scale(1.05);
+        }
+
+        /* PAKET - responsif */
+        .paket-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0 25px;
+            padding: 0 8px;
+        }
+        
+        @media (min-width: 768px) {
+            .paket-grid {
+                gap: 30px;
+                margin: 40px 0 30px;
+            }
+        }
+        
+        .paket-card {
+            background: white;
+            border-radius: 32px;
+            padding: 24px 20px;
+            flex: 1;
+            min-width: 280px;
+            transition: 0.25s;
+            border: 1px solid #ffe1d0;
+            box-shadow: 0 12px 28px -8px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .paket-card {
+                padding: 32px 28px;
+                min-width: 240px;
+                border-radius: 40px;
+            }
+        }
+        
+        .paket-nama {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        
+        @media (min-width: 768px) {
+            .paket-nama {
+                font-size: 1.7rem;
+                margin-bottom: 8px;
+            }
+        }
+        
+        .paket-jam {
+            font-size: 0.8rem;
+            color: #b48464;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        
+        @media (min-width: 768px) {
+            .paket-jam {
+                font-size: 0.9rem;
+                margin-bottom: 15px;
+            }
+        }
+        
+        .harga {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #bd7a54;
+            margin: 15px 0;
+        }
+        
+        @media (min-width: 768px) {
+            .harga {
+                font-size: 2rem;
+                margin: 20px 0;
+            }
+        }
+        
+        .harga small {
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+        
+        .paket-list {
+            list-style: none;
+            text-align: left;
+            margin: 15px 0;
+        }
+        
+        .paket-list li {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+        
+        @media (min-width: 768px) {
+            .paket-list {
+                margin: 20px 0;
+            }
+            .paket-list li {
+                margin: 12px 0;
+                font-size: 0.9rem;
+            }
+        }
+        
+        .paket-list i {
+            color: #c49373;
+            width: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* kemitraan - responsif */
+        .kemiraan-box {
+            background: linear-gradient(105deg, #fef0e7 0%, #fff7f0 100%);
+            border-radius: 32px;
+            padding: 32px 20px;
+            text-align: center;
+            margin: 40px 0;
+            border: 1px solid #ffded0;
+        }
+        
+        @media (min-width: 768px) {
+            .kemiraan-box {
+                border-radius: 48px;
+                padding: 48px 32px;
+                margin: 60px 0;
+            }
+        }
+        
+        .kemiraan-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .kemiraan-box h3 {
+                font-size: 1.8rem;
+                margin-bottom: 12px;
+            }
+        }
+        
+        .kemiraan-box p {
+            font-size: 0.9rem;
+        }
+        
+        .btn-wa {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        @media (min-width: 768px) {
+            .btn-wa {
+                padding: 14px 32px;
+                margin-top: 20px;
+                gap: 10px;
+                font-size: 1rem;
+            }
+        }
+        
+        .btn-wa:hover {
+            background: #1ebe5d;
+            transform: scale(1.02);
+        }
+        
+        /* footer */
+        footer {
+            text-align: center;
+            padding: 24px 16px;
+            border-top: 1px solid #f1dfd3;
+            margin-top: 30px;
+            color: #9b7c68;
+            font-size: 0.8rem;
+        }
+        
+        @media (min-width: 768px) {
+            footer {
+                padding: 32px 0;
+                margin-top: 40px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* tombol floating whatsapp untuk mobile */
+        .wa-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: 0.2s;
+            z-index: 99;
+            border: none;
+        }
+        
+        @media (min-width: 768px) {
+            .wa-float {
+                display: none;
+            }
+        }
+        
+        .wa-float:hover {
+            transform: scale(1.05);
+            background: #1ebe5d;
+        }
+        
+        /* touch-friendly untuk mobile */
+        @media (max-width: 768px) {
+            button, .btn-outline, .btn-primary, .gallery-item {
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            .container {
+                padding: 0 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- NAVBAR dengan mobile toggle -->
+        <div class="navbar">
+            <div class="logo">Temani <span>photobooth</span></div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#">Beranda</a>
+                <a href="#keunggulan">Keunggulan</a>
+                <a href="#gallery">Galeri</a>
+                <a href="#paket">Paket</a>
+                <a href="#kemitraan">Kemitraan</a>
+                <button class="btn-primary mobile-visible" id="ctaNavMobile" style="margin-top: 10px;">Pesan Sekarang</button>
+            </div>
+            <button class="btn-primary" id="ctaNav">Pesan Sekarang</button>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <div class="hero-text">
+                <div class="badge">✨ Abadikan tawa tanpa batas</div>
+                <h1>Bersama Temani, <br> Setiap momen jadi <span style="color:#a18d62;">tak terlupakan</span></h1>
+                <p>Vendor photobooth untuk pernikahan & gatheringmu. Cetak unlimited, desain custom, plus kru profesional yang asik!</p>
+                <button class="btn-primary" id="heroCta">Lihat Paket Promo</button>
+            </div>
+            <div class="hero-img">
+                <i class="fas fa-camera-retro"></i>
+                <p style="margin-top: 12px; font-weight: 500;">📸 Booth aesthetic</p>
+            </div>
+        </div>
+
+        <!-- KEUNAGGULAN -->
+        <div id="keunggulan">
+            <div class="section-title">✨ kenapa pilih temani?</div>
+            <div class="grid-keunggulan">
+                <div class="card-unggul"><i class="fas fa-infinity"></i><h3>Unlimited Cetak</h3><p>Bebas cetak sepuasnya</p></div>
+                <div class="card-unggul"><i class="fas fa-pen-ruler"></i><h3>Free Desain Frame</h3><p>Sesuai tema acaramu</p></div>
+                <div class="card-unggul"><i class="fas fa-truck-fast"></i><h3>Free Transport</h3><p>Untuk jabodetabek</p></div>
+                <div class="card-unggul"><i class="fas fa-party-horn"></i><h3>Free Fun Properti</h3><p>Kacamata, topi lucu, papan kata</p></div>
+                <div class="card-unggul"><i class="fas fa-gift"></i><h3>Soft file + Gift</h3><p>Bonus digital & kenangan manis</p></div>
+                <div class="card-unggul"><i class="fas fa-user-group"></i><h3>Crew Profesional</h3><p>Ramah, kekinian, dan fast respon</p></div>
+            </div>
+        </div>
+
+        <!-- GALERI VIDEO & FOTO -->
+        <div id="gallery" class="gallery-section">
+            <div class="section-title">🎬 momen seru Bersama temani photobooth</div>
+            <p style="text-align: center; margin-bottom: 10px; color: #9b7c68; font-size: 0.85rem;">✨ Hover atau tap untuk lihat lebih seru ✨</p>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+
+        <!-- PAKET PHOTOBOOTH -->
+        <div id="paket">
+            <div class="section-title">🎁 paket spesial pernikahan & gathering</div>
+            <div class="paket-grid">
+                <div class="paket-card">
+                    <div class="paket-nama">Paket<br> Seru</div>
+                    <div class="paket-jam">⏱️ 2 jam unlimited</div>
+                    <div class="harga">Rp 1.250.000 <small>/paket</small></div>
+                    <ul class="paket-list">
+                        <li><i class="fas fa-check-circle"></i> Unlimited cetak</li>
+                        <li><i class="fas fa-check-circle"></i> Free desain frame</li>
+                        <li><i class="fas fa-check-circle"></i> Free transport + properti</li>
+                        <li><i class="fas fa-check-circle"></i> Soft file + gift</li>
+                    </ul>
+                    <button class="btn-outline bookPaket" data-paket="Paket Seru 2 jam - Rp1.250.000">Pilih Paket</button>
+                </div>
+                <div class="paket-card">
+                    <div class="paket-nama">Paket<br> Bestie</div>
+                    <div class="paket-jam">⏱️ 3 jam unlimited</div>
+                    <div class="harga">Rp 1.500.000 <small>/paket</small></div>
+                    <ul class="paket-list">
+                        <li><i class="fas fa-check-circle"></i> Unlimited cetak</li>
+                        <li><i class="fas fa-check-circle"></i> Free desain frame premium</li>
+                        <li><i class="fas fa-check-circle"></i> Free transport + properti</li>
+                        <li><i class="fas fa-check-circle"></i> Soft file + gift eksklusif</li>
+                    </ul>
+                    <button class="btn-outline bookPaket" data-paket="Paket Bestie 3 jam - Rp1.500.000">Pilih Paket</button>
+                </div>
+                <div class="paket-card">
+                    <div class="paket-nama">Paket<br> Royal</div>
+                    <div class="paket-jam">⏱️ 6 jam unlimited</div>
+                    <div class="harga">Rp 2.000.000 <small>/paket</small></div>
+                    <ul class="paket-list">
+                        <li><i class="fas fa-check-circle"></i> Free transportasi</li>
+                        <li><i class="fas fa-check-circle"></i> Semua fitur bestie +</li>
+                        <li><i class="fas fa-check-circle"></i> Extra backdrop exclusive</li>
+                        <li><i class="fas fa-check-circle"></i> Unlimited cetak langsung</li>
+                        <li><i class="fas fa-check-circle"></i> Soft file + gift eksklusif</li>
+                    </ul>
+                    <button class="btn-outline bookPaket" data-paket="Paket Royal 6 jam - Rp2.000.000">Pilih Paket</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- KEMITRAAN -->
+        <div id="kemitraan">
+            <div class="kemiraan-box">
+                <i class="fas fa-handshake" style="font-size: 40px; color:#ca8b66; margin-bottom: 10px; display: inline-block;"></i>
+                <h3>💼 buka kerja sama kemitraan!</h3>
+                <p style="max-width: 560px; margin: 12px auto;">Paket bundling, biaya rujukan, atau kolaborasi seru lainnya.<br> Saling menguntungkan, saling temani ☺️</p>
+                <button class="btn-wa" id="mitraBtn"><i class="fab fa-whatsapp"></i> Jadi Mitra Temani</button>
+            </div>
+        </div>
+
+        <footer>
+            © 2025 Temani Photobooth | Abadikan bahagia, tanpa batas cetak 💛
+        </footer>
+    </div>
+
+    <!-- Floating WhatsApp Button untuk Mobile -->
+    <button class="wa-float" id="waFloatBtn">
+        <i class="fab fa-whatsapp"></i>
+    </button>
+
+    <!-- MODAL PREVIEW -->
+    <div id="mediaModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script>
+        // ========== KONFIGURASI GALERI ==========
+        const galleryData = [
+            {
+                type: "video",
+                src: "banyak.mp4",
+                poster: "https://placehold.co/1080x720/f7e3d4/c27751?text=Preview+Video",
+                alt: "Serunya photobooth di pesta pernikahan",
+                label: "🎥 Wedding"
+            },
+            {
+                type: "image",
+                src: "https://placehold.co/1080x720/ffe0cc/b26b42?text=Foto+Gathering+Seru",
+                alt: "Foto bareng gathering seru",
+                label: "📸 Gathering"
+            },
+            {
+                type: "video",
+                src: "anak.mp4",
+                poster: "https://placehold.co/1080x720/f5d5c0/c2825b?text=Preview+GIF+Motion",
+                alt: "Behind the scene booth aesthetic",
+                label: "🎬 BTS"
+            },
+            {
+                type: "image",
+                src: "https://placehold.co/1080x720/fce6d8/c27751?text=Pre+Wedding+Manis",
+                alt: "Pre wedding momen indah",
+                label: "💕 Prewedding"
+            },
+            {
+                type: "video",
+                src: "ulang.mp4",
+                poster: "https://placehold.co/1080x720/f7e2d4/a76b48?text=Preview+Birthday",
+                alt: "Pesta ultah dengan photobooth",
+                label: "🎂 Birthday"
+            },
+            {
+                type: "image",
+                src: "https://placehold.co/1080x720/ffebdd/c2825b?text=Fun+Properti",
+                alt: "Properti lucu bikin heboh",
+                label: "🤪 Fun Booth"
+            }
+        ];
+
+        const galleryGrid = document.getElementById('galleryGrid');
+        const modal = document.getElementById('mediaModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeModal = document.querySelector('.close-modal');
+
+        // Render galeri
+        function renderGallery() {
+            galleryGrid.innerHTML = '';
+            galleryData.forEach((item, idx) => {
+                const col = document.createElement('div');
+                col.className = 'gallery-item';
+                
+                const badgeSpan = document.createElement('div');
+                badgeSpan.className = 'gallery-badge';
+                badgeSpan.innerHTML = item.label;
+                
+                let mediaElement;
+                if (item.type === 'video') {
+                    mediaElement = document.createElement('video');
+                    mediaElement.className = 'gallery-media gallery-video';
+                    mediaElement.muted = true;
+                    mediaElement.loop = true;
+                    mediaElement.playsInline = true;
+                    mediaElement.preload = 'metadata';
+                    mediaElement.poster = item.poster;
+                    
+                    const source = document.createElement('source');
+                    source.src = item.src;
+                    source.type = 'video/mp4';
+                    mediaElement.appendChild(source);
+                    
+                    // Hover: play video (desktop) / tap: play di mobile via modal
+                    col.addEventListener('mouseenter', () => {
+                        mediaElement.play().catch(e => console.log('Auto-play prevented:', e));
+                    });
+                    col.addEventListener('mouseleave', () => {
+                        mediaElement.pause();
+                        mediaElement.currentTime = 0;
+                    });
+                    
+                    const playIcon = document.createElement('div');
+                    playIcon.className = 'play-icon';
+                    playIcon.innerHTML = '<i class="fas fa-play"></i>';
+                    col.appendChild(playIcon);
+                } else {
+                    mediaElement = document.createElement('img');
+                    mediaElement.className = 'gallery-media';
+                    mediaElement.src = item.src;
+                    mediaElement.alt = item.alt;
+                    mediaElement.loading = 'lazy';
+                }
+                
+                const overlay = document.createElement('div');
+                overlay.className = 'gallery-overlay';
+                overlay.innerHTML = `<p>✨ ${item.alt}</p>`;
+                
+                col.appendChild(badgeSpan);
+                col.appendChild(mediaElement);
+                col.appendChild(overlay);
+                
+                col.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showModal(item);
+                });
+                
+                galleryGrid.appendChild(col);
+            });
+        }
+        
+        function showModal(item) {
+            modalContent.innerHTML = '';
+            if (item.type === 'video') {
+                const videoElem = document.createElement('video');
+                videoElem.controls = true;
+                videoElem.autoplay = true;
+                videoElem.loop = false;
+                videoElem.style.maxWidth = '100%';
+                videoElem.style.maxHeight = '90vh';
+                videoElem.style.borderRadius = '16px';
+                const source = document.createElement('source');
+                source.src = item.src;
+                source.type = 'video/mp4';
+                videoElem.appendChild(source);
+                videoElem.innerHTML = 'Browser tidak support video tag.';
+                modalContent.appendChild(videoElem);
+            } else {
+                const imgElem = document.createElement('img');
+                imgElem.src = item.src;
+                imgElem.alt = item.alt;
+                modalContent.appendChild(imgElem);
+            }
+            modal.classList.add('active');
+        }
+        
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+            const videoInModal = modalContent.querySelector('video');
+            if (videoInModal) videoInModal.pause();
+            modalContent.innerHTML = '';
+        });
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                const videoInModal = modalContent.querySelector('video');
+                if (videoInModal) videoInModal.pause();
+                modalContent.innerHTML = '';
+            }
+        });
+        
+        // Fungsi WA
+        function waMessage(text) {
+            let msg = encodeURIComponent(`Halo Temani Photobooth! 👋\n${text}\n\nSaya tertarik, mohon info lebih lanjut. Terima kasih!`);
+            window.open(`https://wa.me/6282128614356?text=${msg}`, '_blank');
+        }
+        
+        // Event binding untuk paket & CTA
+        const bookBtns = document.querySelectorAll('.bookPaket');
+        bookBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const paketName = btn.getAttribute('data-paket');
+                waMessage(`Saya ingin booking paket: ${paketName}`);
+            });
+        });
+        
+        document.getElementById('mitraBtn').addEventListener('click', () => {
+            waMessage(`Halo, saya tertarik menjalin kerja sama kemitraan (bundling/rujukan).`);
+        });
+        
+        document.getElementById('ctaNav').addEventListener('click', () => {
+            waMessage(`Halo min, saya mau tanya2 soal paket photobooth untuk acara.`);
+        });
+        
+        document.getElementById('ctaNavMobile').addEventListener('click', () => {
+            waMessage(`Halo min, saya mau tanya2 soal paket photobooth untuk acara.`);
+        });
+        
+        document.getElementById('waFloatBtn').addEventListener('click', () => {
+            waMessage(`Halo min, saya mau tanya2 soal paket photobooth untuk acara.`);
+        });
+        
+        document.getElementById('heroCta').addEventListener('click', () => {
+            document.getElementById('paket').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Change icon
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Smooth scroll nav (tutup menu setelah klik di mobile)
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                if(targetId === '') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    const target = document.getElementById(targetId);
+                    if(target) target.scrollIntoView({ behavior: 'smooth' });
+                }
+                // Tutup menu mobile
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+        
+        renderGallery();
+    </script>
+</body>
+</html>
